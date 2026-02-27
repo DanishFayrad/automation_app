@@ -19,14 +19,18 @@ class AccountTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.blue.withOpacity(0.15) : Colors.transparent,
+          color: const Color(0x992A2A2A),
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: const Color(0xCC2A2A2A),
+            width: 1.0,
+          ),
         ),
         child: Row(
           children: [

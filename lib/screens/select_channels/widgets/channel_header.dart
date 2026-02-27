@@ -14,34 +14,35 @@ class HeaderWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            BackButtonWidget(
-              onPressed: () => Navigator.pop(context),
-            ),
-            Expanded(
-              child: Center(
-                child: const Text(
-                  'Select Channels',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+        Padding(
+          padding: const EdgeInsets.only(top: 10, bottom: 6),
+          child: Row(
+            children: [
+              const BackButtonWidget(),
+              Expanded(
+                child: const Center(
+                  child: Text(
+                    'Select Channels',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 40),
-          ],
+              const SizedBox(width: 40),
+            ],
+          ),
         ),
 
         const Divider(
-          color: Colors.white,
-          thickness: 1,
+          color: Color(0xFFE5E7EB),
+          thickness: 0.9,
           height: 8,
         ),
 
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
 
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
@@ -58,12 +59,12 @@ class HeaderWidget extends StatelessWidget {
         const SizedBox(height: 8),
 
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.only(left: 16, right: 30, bottom: 10),
           child: Text(
             'Select one or more YouTube channels you manage to continue with automation setup.',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey.shade400,
+              color: Colors.white,
               height: 1.4,
             ),
           ),

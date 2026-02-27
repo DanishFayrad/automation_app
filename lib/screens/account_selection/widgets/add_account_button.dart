@@ -17,47 +17,57 @@ class AddAccountButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade800),
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.black,
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: () => _showAddAccountMessage(context),
           borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: Colors.grey.shade600, width: 1.5),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.all(6),
-                    child: Icon(
-                      Icons.add,
-                      color: Colors.white,
-                      size: 24,
+          splashColor: const Color(0x339CA3AF),
+          highlightColor: const Color(0x1A9CA3AF),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: const Color(0x992A2A2A),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xCC2A2A2A),
+                width: 1.0,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: const Color(0xCC2A2A2A),
+                        width: 1.0,
+                      ),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Icon(
+                        Icons.add,
+                        color: Color(0xFF9CA3AF),
+                        size: 24,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  'Add another account',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey.shade300,
-                    fontWeight: FontWeight.w500,
+                  const SizedBox(width: 16),
+                  const Text(
+                    'Add another account',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

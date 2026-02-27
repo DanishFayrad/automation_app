@@ -15,7 +15,10 @@ class SelectionIndicator extends StatelessWidget {
       height: 22,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.shade600, width: 2),
+        border: Border.all(
+          color: const Color(0xFF9CA3AF),
+          width: 2,
+        ),
       ),
     );
   }

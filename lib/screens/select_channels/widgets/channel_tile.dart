@@ -16,19 +16,18 @@ class ChannelTileWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFF121212),
+          color: const Color(0xFF0A0E1A),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: Colors.white,
-            width: 2, // Bold white border
+            width: 1.5,
           ),
         ),
         child: Row(
           children: [
-
             Container(
               width: 50,
               height: 50,
@@ -65,9 +64,10 @@ class ChannelTileWidget extends StatelessWidget {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Icon(
-                        Icons.people,
-                        size: 14,
+                      Image.asset(
+                        'assets/images/i.png',
+                        width: 18,
+                        height: 16,
                         color: Colors.white,
                       ),
                       const SizedBox(width: 6),
@@ -75,7 +75,7 @@ class ChannelTileWidget extends StatelessWidget {
                         '${channel.subscribers} subscribers',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Colors.grey.shade400,
+                          color: Colors.white,
                         ),
                       ),
                     ],

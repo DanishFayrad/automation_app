@@ -19,13 +19,13 @@ class TitleSection extends StatelessWidget {
               letterSpacing: -0.5,
             ),
           ),
-          SizedBox(height: 8),
+          SizedBox(height: 4),
           Text(
             'Choose an account to continue',
             style: TextStyle(
               fontSize: 15,
               color: Color(0xFF9E9E9E),
-              fontWeight: FontWeight.w300,
+              fontWeight: FontWeight.w400,
               letterSpacing: 0.2,
             ),
           ),

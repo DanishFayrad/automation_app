@@ -15,29 +15,15 @@ class AccountListSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade800),
-        borderRadius: BorderRadius.circular(12),
-        color: const Color(0xFF1A1A1A),
-      ),
-      child: Column(
-        children: [
-          for (int i = 0; i < accounts.length; i++) ...[
-            AccountTile(
-              account: accounts[i],
-              index: i,
-              isSelected: selectedIndex == i,
-              onTap: () => onAccountSelected(i),
-            ),
-            if (i < accounts.length - 1)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Divider(height: 1, color: Colors.grey.shade800),
-              ),
-          ],
-        ],
-      ),
+    return Column(
+      children: List.generate(accounts.length, (index) {
+        return AccountTile(
+          account: accounts[index],
+          index: index,
+          isSelected: selectedIndex == index,
+          onTap: () => onAccountSelected(index),
+        );
+      }),
     );
   }
 }

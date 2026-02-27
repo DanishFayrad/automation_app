@@ -18,7 +18,6 @@ class AppColors {
 
 
   static const Color surfaceLight = Color(0xFF1A1A1A);
-  static const Color divider = Colors.black;
   static const Color inputBackground = Color(0xFF050505);
 }
 

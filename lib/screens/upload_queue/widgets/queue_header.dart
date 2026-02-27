@@ -9,9 +9,12 @@ class QueueHeader extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A2634),
+        color: const Color(0xFF111827),
         border: Border(
-          bottom: BorderSide(color: Colors.grey.shade800, width: 1),
+          bottom: BorderSide(
+            color: const Color(0x1A9CA3AF),
+            width: 1.0,
+          ),
         ),
       ),
       child: Row(
@@ -26,20 +29,32 @@ class QueueHeader extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.menu, color: Colors.white, size: 24),
-            padding: EdgeInsets.zero,
+            icon: const Icon(Icons.menu, color: Color(0xFFF3F4F6), size: 24),
+            padding: const EdgeInsets.all(8),
             constraints: const BoxConstraints(),
+            style: ButtonStyle(
+              shape: MaterialStateProperty.all(const CircleBorder()),
+              overlayColor: MaterialStateProperty.resolveWith<Color?>(
+                    (Set<MaterialState> states) {
+                  if (states.contains(MaterialState.hovered)) {
+                    return const Color(0x1A9CA3AF);
+                  }
+                  if (states.contains(MaterialState.pressed)) {
+                    return const Color(0x339CA3AF);
+                  }
+                  return Colors.transparent;
+                },
+              ),
+            ),
           ),
-
           const Text(
             'Upload Queue',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: Color(0xFFF3F4F6),
             ),
           ),
-
           IconButton(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -49,9 +64,28 @@ class QueueHeader extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.lightbulb, color: Colors.white, size: 24),
-            padding: EdgeInsets.zero,
+            icon: Image.asset(
+              'assets/images/icon.png',
+              width: 20,
+              height: 28,
+              fit: BoxFit.contain,
+            ),
+            padding: const EdgeInsets.all(8),
             constraints: const BoxConstraints(),
+            style: ButtonStyle(
+              shape: MaterialStateProperty.all(const CircleBorder()),
+              overlayColor: MaterialStateProperty.resolveWith<Color?>(
+                    (Set<MaterialState> states) {
+                  if (states.contains(MaterialState.hovered)) {
+                    return const Color(0x1A9CA3AF);
+                  }
+                  if (states.contains(MaterialState.pressed)) {
+                    return const Color(0x339CA3AF);
+                  }
+                  return Colors.transparent;
+                },
+              ),
+            ),
           ),
         ],
       ),

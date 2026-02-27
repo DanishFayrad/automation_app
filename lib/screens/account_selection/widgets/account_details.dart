@@ -22,7 +22,7 @@ class AccountDetails extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           email,
-          style: TextStyle(fontSize: 14, color: Colors.grey.shade400),
+          style: TextStyle(fontSize: 14, color: Color(0xFF9CA3AF),),
         ),
       ],
     );

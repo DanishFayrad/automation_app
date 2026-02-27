@@ -5,10 +5,12 @@ class TermsOfService extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      'By continuing, you agree to Google\'s Terms of Service',
-      style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-      textAlign: TextAlign.center,
+    return const Center(
+      child: Text(
+        'By continuing, you agree to Google\'s Terms of Service',
+        style: TextStyle(fontSize: 12, color: Color(0xFF9CA3AF),),
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }

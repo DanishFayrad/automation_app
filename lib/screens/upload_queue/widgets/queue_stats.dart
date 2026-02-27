@@ -16,26 +16,32 @@ class QueueStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: _buildStatCard('Total', total, Colors.white)),
-        const SizedBox(width: 8),
-        Expanded(child: _buildStatCard('Pending', pending, Colors.orange)),
-        const SizedBox(width: 8),
-        Expanded(child: _buildStatCard('Done', done, Colors.green)),
-        const SizedBox(width: 8),
-        Expanded(child: _buildStatCard('Failed', failed, Colors.red)),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: Row(
+        children: [
+          Expanded(child: _buildStatCard('Total', total, Colors.white)),
+          const SizedBox(width: 8),
+          Expanded(child: _buildStatCard('Pending', pending, Colors.orange)),
+          const SizedBox(width: 8),
+          Expanded(child: _buildStatCard('Done', done, Colors.green)),
+          const SizedBox(width: 8),
+          Expanded(child: _buildStatCard('Failed', failed, Colors.red)),
+        ],
+      ),
     );
   }
 
   Widget _buildStatCard(String label, int value, Color valueColor) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A2634),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade800, width: 0.5),
+        color: const Color(0xFF111827),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: const Color(0x1A9CA3AF),
+          width: 1.0,
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -53,7 +59,7 @@ class QueueStats extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade400,
+              color: Color(0xFF9CA3AF),
               fontWeight: FontWeight.w500,
             ),
           ),

@@ -36,14 +36,12 @@ class _SelectChannelsScreenState extends State<SelectChannelsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF0A0E1A),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             children: [
-              HeaderWidget(
-                selectedCount: selectedCount,
-              ),
+              HeaderWidget(selectedCount: selectedCount),
 
               const SizedBox(height: 16),
 
@@ -56,20 +54,21 @@ class _SelectChannelsScreenState extends State<SelectChannelsScreen> {
                 },
               )).toList(),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
 
               const Divider(
-                color: Colors.white,
-                thickness: 1,
+                color: Color(0xFFE5E7EB),
+                thickness: 0.7,
                 height: 1,
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 0),
 
               SaveButtonWidget(
                 isEnabled: selectedCount > 0,
                 onPressed: () {
-                  final selected = channels.where((c) => c.isSelected).toList();
+                  final selected =
+                  channels.where((c) => c.isSelected).toList();
                   String message = 'Saved ${selected.length} channels';
                   if (selected.isNotEmpty) {
                     message += ': ${selected.map((c) => c.name).join(', ')}';

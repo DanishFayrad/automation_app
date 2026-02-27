@@ -107,12 +107,12 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(0),
+          padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: CustomAppBar(
@@ -120,10 +120,7 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
                   onMenuPressed: () => _showSnackBar('Menu clicked'),
                 ),
               ),
-
               const SizedBox(height: 24),
-
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: AddIdSection(
@@ -131,10 +128,7 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
                   onAddPressed: _addKuaishouId,
                 ),
               ),
-
               const SizedBox(height: 16),
-
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: StatsCards(
@@ -143,32 +137,21 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
                   errorCount: errorCount,
                 ),
               ),
-
-              const Divider(color: AppColors.divider, thickness: 1, height: 32),
-
-
+              const SizedBox(height: 25),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: _buildManagedIdsHeader(),
               ),
-
               const SizedBox(height: 12),
-
-
-              ...managedIds.map((id) => IdTile(
-                idData: id,
-                onDelete: () => _deleteId(id.id),
-              )).toList(),
-
-              const SizedBox(height: 24),
-
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SyncButton(onPressed: _syncAllIds),
+              ...managedIds.asMap().entries.map(
+                    (entry) => IdTile(
+                  idData: entry.value,
+                  onDelete: () => _deleteId(entry.value.id),
+                  isLastItem: entry.key == managedIds.length - 1,
+                ),
               ),
-
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
+              SyncButton(onPressed: _syncAllIds),
             ],
           ),
         ),
@@ -180,12 +163,26 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          '${AppStrings.managedIds} (${managedIds.length})',
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+        RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: AppStrings.managedIds,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              TextSpan(
+                text: ' (${managedIds.length})',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFA3A3A3),
+                ),
+              ),
+            ],
           ),
         ),
         TextButton(

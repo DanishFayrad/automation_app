@@ -10,38 +10,45 @@ class BottomNav extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.black,
-        border: Border(
-          top: BorderSide(color: Colors.grey.shade800, width: 1),
+        color: const Color(0xFF111827),
+        border: const Border(
+          top: BorderSide(
+            color: Color(0x1A9CA3AF),
+            width: 1.0,
+          ),
         ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(Icons.home, 'Home', 0),
-          _buildNavItem(Icons.queue_music, 'Queue', 1),
-          _buildNavItem(Icons.bar_chart, 'Stats', 2),
-          _buildNavItem(Icons.settings, 'Settings', 3),
+          _buildNavItem('home', 'Home', 0),
+          _buildNavItem('queue', 'Queue', 1),
+          _buildNavItem('stats', 'Stats', 2),
+          _buildNavItem('settings', 'Settings', 3),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, int index) {
+  Widget _buildNavItem(String assetName, String label, int index) {
     final isSelected = currentIndex == index;
+    final color = isSelected ? Colors.blue : const Color(0xFF9CA3AF);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
-          color: isSelected ? Colors.blue : Colors.grey.shade500,
-          size: 24,
+        Image.asset(
+          'assets/images/$assetName.png',
+          width: 20,
+          height: 28,
+          color: color,
+          fit: BoxFit.contain,
         ),
         const SizedBox(height: 4),
         Text(
           label,
           style: TextStyle(
-            color: isSelected ? Colors.blue : Colors.grey.shade500,
+            color: color,
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
           ),

@@ -11,7 +11,8 @@ class AccountSelectionScreen extends StatefulWidget {
   const AccountSelectionScreen({super.key});
 
   @override
-  State<AccountSelectionScreen> createState() => _AccountSelectionScreenState();
+  State<AccountSelectionScreen> createState() =>
+      _AccountSelectionScreenState();
 }
 
 class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
@@ -36,70 +37,9 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
     },
   ];
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 0),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 450),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-
-                const BackButtonWidget(),
-
-                const SizedBox(height: 12),
-
-                const TitleSection(),
-
-                const SizedBox(height: 24),
-
-                AccountListSection(
-                  accounts: accounts,
-                  selectedIndex: _selectedAccountIndex,
-                  onAccountSelected: (index) {
-                    setState(() {
-                      _selectedAccountIndex = index;
-                    });
-                  },
-                ),
-
-                const SizedBox(height: 20),
-
-                const AddAccountButton(),
-
-                const SizedBox(height: 24),
-
-                const SecurityMessage(),
-
-                const SizedBox(height: 24),
-
-                ContinueButton(
-                  isEnabled: _selectedAccountIndex != null,
-                  onPressed: () {
-                    if (_selectedAccountIndex != null) {
-                      _showSnackBar(
-                        'Continue with ${accounts[_selectedAccountIndex!]['email']}',
-                      );
-                    }
-                  },
-                ),
-
-                const SizedBox(height: 16),
-
-                const TermsOfService(),
-
-                const SizedBox(height: 20),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+  EdgeInsets _getResponsiveOuterPadding(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    return EdgeInsets.symmetric(horizontal: screenWidth > 600 ? 8.0 : 0.0);
   }
 
   void _showSnackBar(String message) {
@@ -110,6 +50,76 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.zero,
+          child: Container(
+            padding: _getResponsiveOuterPadding(context),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 450),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const BackButtonWidget(),
+                        const SizedBox(height: 0),
+                        const TitleSection(),
+                        const SizedBox(height: 20),
+                        AccountListSection(
+                          accounts: accounts,
+                          selectedIndex: _selectedAccountIndex,
+                          onAccountSelected: (index) {
+                            setState(() {
+                              _selectedAccountIndex = index;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 17),
+                        const AddAccountButton(),
+                        const SizedBox(height: 21),
+                      ],
+                    ),
+                  ),
+                ),
+                const SecurityMessage(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 12),
+                      ContinueButton(
+                        isEnabled: _selectedAccountIndex != null,
+                        onPressed: () {
+                          if (_selectedAccountIndex != null) {
+                            _showSnackBar(
+                              'Continue with ${accounts[_selectedAccountIndex!]['email']}',
+                            );
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 13),
+                      const TermsOfService(),
+                      const SizedBox(height: 30),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

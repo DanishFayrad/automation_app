@@ -22,13 +22,13 @@ class StatsCards extends StatelessWidget {
           label: 'Active',
           color: AppColors.active,
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 12),
         _buildStatCard(
           count: checkingCount,
           label: 'Checking',
           color: AppColors.checking,
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 12),
         _buildStatCard(
           count: errorCount,
           label: 'Error',
@@ -45,28 +45,22 @@ class StatsCards extends StatelessWidget {
   }) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 20),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: const Color(0xFF141414),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(
+            color: AppColors.border,
+            width: 1.0,
+          ),
         ),
         child: Column(
           children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(height: 6),
             Text(
               '$count',
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 16,
+              style: TextStyle(
+                color: color,
+                fontSize: 24,
                 fontWeight: FontWeight.w600,
               ),
             ),

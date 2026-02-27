@@ -16,9 +16,12 @@ class AddIdSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppPadding.large),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: const Color(0xFF141414),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(
+          color: AppColors.border,
+          width: 1.0,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,10 +68,10 @@ class AddIdSection extends StatelessWidget {
                 ),
                 child: IconButton(
                   onPressed: onAddPressed,
-                  icon: const Icon(Icons.add, color: Colors.white, size: 24),
+                  icon: const Icon(Icons.add, color: Colors.white, size: 30),
                   style: IconButton.styleFrom(
                     backgroundColor: Colors.transparent,
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   ),
                 ),
               ),
