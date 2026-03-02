@@ -65,37 +65,32 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
     ];
   }
 
-  void _showSnackBar(String message, {Color? color}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: color ?? AppColors.accentBlue,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-    );
-  }
-
   void _addKuaishouId() {
     if (_idController.text.isNotEmpty) {
-      _showSnackBar('Added: ${_idController.text}');
+      setState(() {
+        managedIds.add(KuaishouId(
+          id: _idController.text,
+          status: AppStrings.checking,
+          time: 'Just now',
+          statusColor: AppColors.checking,
+          statusIcon: Icons.more_horiz,
+        ));
+      });
       _idController.clear();
       FocusScope.of(context).unfocus();
-    } else {
-      _showSnackBar('Please enter an ID', color: Colors.red.shade800);
     }
   }
 
-  void _syncAllIds() {
-    _showSnackBar('Syncing all IDs...', color: Colors.green.shade800);
-  }
-
   void _clearAll() {
-    _showSnackBar('Clear all clicked', color: AppColors.accentBlue);
+    setState(() {
+      managedIds.clear();
+    });
   }
 
   void _deleteId(String id) {
-    _showSnackBar('Delete $id', color: Colors.red.shade800);
+    setState(() {
+      managedIds.removeWhere((element) => element.id == id);
+    });
   }
 
   int get activeCount => managedIds.where((id) => id.isActive).length;
@@ -116,8 +111,8 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: CustomAppBar(
-                  onBackPressed: () => _showSnackBar('Back button pressed'),
-                  onMenuPressed: () => _showSnackBar('Menu clicked'),
+                  onBackPressed: () => Navigator.pop(context),
+                  onMenuPressed: () {},
                 ),
               ),
               const SizedBox(height: 24),
@@ -151,7 +146,7 @@ class _KuaishouIdsScreenState extends State<KuaishouIdsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              SyncButton(onPressed: _syncAllIds),
+              const SyncButton(),
             ],
           ),
         ),

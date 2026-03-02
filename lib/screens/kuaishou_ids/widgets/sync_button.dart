@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import '../utils/constants.dart';
+import '/screens/select_channels/select_channels_screen.dart';
 
 class SyncButton extends StatelessWidget {
-  final VoidCallback onPressed;
-
   const SyncButton({
     super.key,
-    required this.onPressed,
   });
 
   @override
@@ -24,7 +22,12 @@ class SyncButton extends StatelessWidget {
         ),
       ),
       child: ElevatedButton(
-        onPressed: onPressed,
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const SelectChannelsScreen()),
+          );
+        },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF1A73E8),
           padding: const EdgeInsets.symmetric(vertical: 16),

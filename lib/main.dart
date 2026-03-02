@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.black,
         primarySwatch: Colors.blue,
       ),
-      home: const KuaishouIdsScreen(),
+      home: const AccountSelectionScreen(),
     );
   }
 }

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
+import '/screens/upload_queue/upload_queue_screen.dart';
 
 class SaveButtonWidget extends StatelessWidget {
   final bool isEnabled;
-  final VoidCallback onPressed;
 
   const SaveButtonWidget({
     super.key,
     required this.isEnabled,
-    required this.onPressed,
   });
 
   @override
@@ -18,7 +17,15 @@ class SaveButtonWidget extends StatelessWidget {
         width: double.infinity,
         height: 50,
         child: ElevatedButton(
-          onPressed: isEnabled ? onPressed : null,
+          onPressed: isEnabled
+              ? () {
+            print('Save button pressed');
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const UploadQueueScreen()),
+            );
+          }
+              : null,
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF1a73e8),
             disabledBackgroundColor: Colors.grey.shade800,

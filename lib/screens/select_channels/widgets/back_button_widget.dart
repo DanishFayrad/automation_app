@@ -12,13 +12,7 @@ class BackButtonWidget extends StatelessWidget {
       ),
       child: IconButton(
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Back pressed'),
-              backgroundColor: Color(0xFF1a73e8),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+          Navigator.pop(context);
         },
         icon: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
         padding: const EdgeInsets.all(8),

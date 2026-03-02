@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '/screens/kuaishou_ids/kuaishou_ids_screen.dart';
 import 'widgets/back_button_widget.dart';
 import 'widgets/title_section.dart';
 import 'widgets/account_list.dart';
@@ -40,19 +41,6 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
   EdgeInsets _getResponsiveOuterPadding(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
     return EdgeInsets.symmetric(horizontal: screenWidth > 600 ? 8.0 : 0.0);
-  }
-
-  void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.blue.shade800,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
-      ),
-    );
   }
 
   @override
@@ -103,13 +91,16 @@ class _AccountSelectionScreenState extends State<AccountSelectionScreen> {
                       const SizedBox(height: 12),
                       ContinueButton(
                         isEnabled: _selectedAccountIndex != null,
-                        onPressed: () {
-                          if (_selectedAccountIndex != null) {
-                            _showSnackBar(
-                              'Continue with ${accounts[_selectedAccountIndex!]['email']}',
-                            );
-                          }
-                        },
+                        onPressed: _selectedAccountIndex != null
+                            ? () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const KuaishouIdsScreen(),
+                            ),
+                          );
+                        }
+                            : null,
                       ),
                       const SizedBox(height: 13),
                       const TermsOfService(),

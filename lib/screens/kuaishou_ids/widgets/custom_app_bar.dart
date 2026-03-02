@@ -30,7 +30,9 @@ class CustomAppBar extends StatelessWidget {
         children: [
           _buildIconButton(
             icon: Icons.arrow_back,
-            onPressed: onBackPressed,
+            onPressed: () {
+              Navigator.pop(context);
+            },
           ),
           const Text(
             AppStrings.appTitle,

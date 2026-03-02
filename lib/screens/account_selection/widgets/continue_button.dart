@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 
 class ContinueButton extends StatelessWidget {
   final bool isEnabled;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
-  const ContinueButton({super.key, required this.isEnabled, required this.onPressed});
+  const ContinueButton({
+    super.key,
+    required this.isEnabled,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -35,6 +35,8 @@ class _SelectChannelsScreenState extends State<SelectChannelsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('Building SelectChannelsScreen, selectedCount: $selectedCount');
+
     return Scaffold(
       backgroundColor: const Color(0xFF0A0E1A),
       body: SafeArea(
@@ -48,6 +50,7 @@ class _SelectChannelsScreenState extends State<SelectChannelsScreen> {
               ...channels.map((channel) => ChannelTileWidget(
                 channel: channel,
                 onTap: () {
+                  print('Channel tapped: ${channel.name}');
                   setState(() {
                     channel.isSelected = !channel.isSelected;
                   });
@@ -66,25 +69,6 @@ class _SelectChannelsScreenState extends State<SelectChannelsScreen> {
 
               SaveButtonWidget(
                 isEnabled: selectedCount > 0,
-                onPressed: () {
-                  final selected =
-                  channels.where((c) => c.isSelected).toList();
-                  String message = 'Saved ${selected.length} channels';
-                  if (selected.isNotEmpty) {
-                    message += ': ${selected.map((c) => c.name).join(', ')}';
-                  }
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(message),
-                      backgroundColor: const Color(0xFF1a73e8),
-                      behavior: SnackBarBehavior.floating,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                  );
-                },
               ),
             ],
           ),
