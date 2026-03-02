@@ -1,48 +1,32 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controller/system_logs_controller.dart';
 
 class LogCard extends StatelessWidget {
   final LogModel log;
-
   const LogCard({super.key, required this.log});
 
-  Color getStatusColor() {
-    switch (log.status) {
-      case LogStatus.success:
-        return Colors.green;
-      case LogStatus.warning:
-        return Colors.orange;
-      case LogStatus.error:
-        return Colors.red;
-    }
-  }
-
-  String getStatusText() {
-    switch (log.status) {
-      case LogStatus.success:
-        return "SUCCESS";
-      case LogStatus.warning:
-        return "WARNING";
-      case LogStatus.error:
-        return "ERROR";
-    }
+  Color _getStatusColor() {
+    if (log.status == LogStatus.success) return const Color(0xFF22C55E);
+    if (log.status == LogStatus.warning) return const Color(0xFFEAB308);
+    return const Color(0xFFEF4444);
   }
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = getStatusColor();
+    final statusColor = _getStatusColor();
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
-        color: const Color(0xFF111827),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white10),
+        color: AppColors.activeTabBg,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.inactiveGrey.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// Status Row
+          // Status Row
           Row(
             children: [
               Container(
@@ -55,61 +39,53 @@ class LogCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                getStatusText(),
+                log.status.name.toUpperCase(),
                 style: TextStyle(
                   color: statusColor,
                   fontWeight: FontWeight.bold,
-                  fontSize: 12,
+                  fontSize: 11,
+                  letterSpacing: 0.5,
                 ),
               ),
             ],
           ),
-
-          const SizedBox(height: 10),
-
-          /// Title
+          const SizedBox(height: 8),
           Text(
             log.title,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.white,
               fontWeight: FontWeight.w600,
+              fontSize: 15,
             ),
           ),
-
           const SizedBox(height: 4),
-
-          /// Channel
           Text(
             "Channel: ${log.channel}",
-            style: const TextStyle(
-              color: Colors.white60,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: AppColors.white60, fontSize: 13),
           ),
 
-          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Divider(color: AppColors.white.withOpacity(0.05), height: 1),
+          ),
 
-          /// Bottom Row
+          // Bottom Metadata Row
           Row(
-            mainAxisAlignment:
-            MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.access_time,
-                      size: 14, color: Colors.white38),
+                  Icon(Icons.access_time, size: 14, color: AppColors.white38),
                   const SizedBox(width: 6),
                   Text(
                     log.time,
-                    style: const TextStyle(
-                        color: Colors.white38, fontSize: 11),
+                    style: TextStyle(color: AppColors.white38, fontSize: 12),
                   ),
                 ],
               ),
               Text(
                 "ID: ${log.id}",
-                style: const TextStyle(
-                    color: Colors.white38, fontSize: 11),
+                style: const TextStyle(color: AppColors.white38, fontSize: 12),
               ),
             ],
           ),

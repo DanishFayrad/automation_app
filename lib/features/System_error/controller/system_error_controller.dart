@@ -15,7 +15,7 @@ class SystemErrorController extends GetxController {
   }
 
   void retryOperation() {
-    // Add retry logic here
+
     Get.snackbar(
       "Retrying",
       "Attempting operation again...",

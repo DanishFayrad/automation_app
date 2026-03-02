@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:jerrysmm/features/system_logs/Widgets/logs_tab_bar.dart';
-import 'package:jerrysmm/features/system_logs/controller/system_logs_controller.dart';
-import 'package:jerrysmm/features/system_logs/Widgets/log_card.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../System_error/system_error_view.dart';
+import 'Widgets/log_card.dart';
+import 'Widgets/logs_tab_bar.dart';
+import 'controller/system_logs_controller.dart';
+
 
 class SystemLogsView extends StatelessWidget {
   SystemLogsView({super.key});
@@ -12,16 +16,20 @@ class SystemLogsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1220),
+      backgroundColor: AppColors.scaffoldBg,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B1220),
+        backgroundColor: AppColors.activeTabBg,
         elevation: 0,
-        leading: const Icon(Icons.menu, color: Colors.white,),
-        title: const Text("System Logs",style: TextStyle(color: Colors.white),),
+        centerTitle: false,
+        leading: const Icon(Icons.menu, color: AppColors.white),
+        title: const Text(
+          "System Logs",
+          style: TextStyle(color: AppColors.white, fontWeight: FontWeight.bold),
+        ),
         actions: const [
           Padding(
             padding: EdgeInsets.only(right: 16),
-            child: Icon(Icons.filter_list,color: Colors.white),
+            child: Icon(Icons.filter_alt, color: AppColors.white),
           )
         ],
       ),
@@ -31,13 +39,26 @@ class SystemLogsView extends StatelessWidget {
           Expanded(
             child: Obx(
                   () => ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: controller.logs.length,
+                padding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                itemCount: controller.logs.length + 1, // +1 for button
                 itemBuilder: (context, index) {
-                  final log = controller.logs[index];
+                  if (index < controller.logs.length) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: LogCard(log: controller.logs[index]),
+                    );
+                  }
+
+                  /// Temporary Button at End
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: LogCard(log: log),
+                    padding: const EdgeInsets.only(top: 10, bottom: 30),
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Get.to(() => SystemErrorView());
+                      },
+                      child: const Text("Temporary Button"),
+                    ),
                   );
                 },
               ),

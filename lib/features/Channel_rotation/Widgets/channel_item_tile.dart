@@ -21,29 +21,42 @@ class ChannelItemTile extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 34,
-            height: 34,
+            width: 36,
+            height: 36,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(10),
+              color: const Color(0xFF3B82F6),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Text("$index",
-                style: const TextStyle(color: Colors.white)),
+            child: Text(
+              "$index",
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500)),
-                Text("ID: $id",
-                    style: const TextStyle(
-                        color: Colors.white60,
-                        fontSize: 12)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  "ID: $id",
+                  style: const TextStyle(
+                    color: Color(0xFF9CA3AF),
+                    fontSize: 11,
+                  ),
+                ),
               ],
             ),
           ),
@@ -51,14 +64,16 @@ class ChannelItemTile extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: isActive
-                  ? Colors.green.withOpacity(.2)
-                  : Colors.white10,
-              borderRadius: BorderRadius.circular(8),
+                  ? const Color(0xFF22C55E).withOpacity(.15)
+                  : const Color(0xFF1F2937),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               isActive ? Icons.check : Icons.circle,
               size: 16,
-              color: isActive ? Colors.green : Colors.white38,
+              color: isActive
+                  ? const Color(0xFF22C55E)
+                  : const Color(0xFF6B7280),
             ),
           )
         ],

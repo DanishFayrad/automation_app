@@ -1,46 +1,78 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
+import 'package:jerrysmm/features/Dashboard/Widgets/stats_grid.dart';
 
+import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_text_styles.dart';
 class StatCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final String subtitle;
-  final IconData icon;
+  final StatItem item;
 
   const StatCard({
     super.key,
-    required this.title,
-    required this.value,
-    required this.subtitle,
-    required this.icon,
+    required this.item,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 22,
+        vertical: 22,
+      ),
       decoration: BoxDecoration(
-        color: AppColors.cardBg,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.dcardcolors,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.35),
+            blurRadius: 30,
+            spreadRadius: -6,
+            offset: const Offset(0, 14),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppColors.white60),
-          const SizedBox(height: 12),
-          Text(value,
-              style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white)),
-          const SizedBox(height: 4),
-          Text(title,
-              style:
-              const TextStyle(color: AppColors.white70, fontSize: 13)),
-          const SizedBox(height: 6),
-          Text(subtitle,
-              style:
-              const TextStyle(color: AppColors.white60, fontSize: 12)),
+          /// Icon container
+          Container(
+            height: 46,
+            width: 46,
+            decoration: BoxDecoration(
+              color: AppColors.primaryBlue.withOpacity(0.12),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Center(
+              child: Image.asset(
+                item.iconPath,
+                height: 70,
+                width: 70,
+              ),
+            ),
+          ),
+
+          const Spacer(),
+
+          /// Big Value
+          Text(
+            item.value,
+            style: AppTextStyles.statValue,
+          ),
+
+          const SizedBox(height: 5),
+
+          /// Title
+          Text(
+            item.title,
+            style: AppTextStyles.statTitle,
+          ),
+
+          const SizedBox(height: 3),
+
+          /// Subtitle
+          Text(
+            item.subtitle,
+            style: AppTextStyles.statSubtitle,
+          ),
         ],
       ),
     );

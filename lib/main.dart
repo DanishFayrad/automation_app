@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:jerrysmm/features/Channel_rotation/channel_rotaion_view.dart';
 import 'package:jerrysmm/features/System_error/system_error_view.dart';
 import 'package:jerrysmm/features/system_logs/system_logs_view.dart';
@@ -13,10 +14,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'Flutter Demo',
 
-      home:  SystemErrorView(),
+      home: WelcomeScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

@@ -9,15 +9,17 @@ class RepeatButton extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.orange.withOpacity(.15),
+        color: const Color(0xFFFF8A00).withOpacity(.12),
         borderRadius: BorderRadius.circular(14),
       ),
       alignment: Alignment.center,
       child: const Text(
         "Repeat from Channel 1",
         style: TextStyle(
-            color: Colors.orange,
-            fontWeight: FontWeight.w600),
+          color: Color(0xFFFF8A00),
+          fontWeight: FontWeight.w600,
+          fontSize: 13,
+        ),
       ),
     );
   }

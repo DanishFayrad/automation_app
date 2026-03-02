@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:jerrysmm/features/System_error/Widgets/Metadatacard.dart';
 import 'package:jerrysmm/features/System_error/Widgets/action_buttons.dart';
 import 'package:jerrysmm/features/System_error/Widgets/error_details_card.dart';
 import 'package:jerrysmm/features/System_error/Widgets/error_header.dart';
@@ -20,13 +21,14 @@ class SystemErrorView extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: const [
-              SizedBox(height: 20),
-              ErrorHeader(),
-              SizedBox(height: 30),
-              ErrorDetailsCard(),
-              SizedBox(height: 30),
-              ActionButtons(),
-              SizedBox(height: 20),
+              // inside Column children:
+              const ErrorHeader(),
+              const SizedBox(height: 30),
+              const ErrorDetailsCard(),
+              const SizedBox(height: 16), // Adjusted spacing
+              MetadataCard(), // Added this
+              const SizedBox(height: 30),
+              const ActionButtons(),
             ],
           ),
         ),

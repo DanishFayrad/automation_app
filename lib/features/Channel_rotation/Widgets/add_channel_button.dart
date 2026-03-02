@@ -1,23 +1,37 @@
 import 'package:flutter/material.dart';
 
 class AddChannelButton extends StatelessWidget {
-  const AddChannelButton({super.key});
+  final VoidCallback onPressed;
+
+  const AddChannelButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.blue,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      alignment: Alignment.center,
-      child: const Text(
-        "+ Add Channel to Sequence",
-        style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w600),
+    return InkWell(
+      onTap: onPressed,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        decoration: BoxDecoration(
+          color: const Color(0xFF3B82F6), // Vibrant Blue
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.add, color: Colors.white, size: 22),
+            SizedBox(width: 10),
+            Text(
+              "Add Channel to Sequence",
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:jerrysmm/core/constants/app_colors.dart';
 import 'activity_tile.dart';
-import '../../../core/constants/app_colors.dart';
+
 
 class RecentActivitySection extends StatelessWidget {
   const RecentActivitySection({super.key});
@@ -10,34 +11,55 @@ class RecentActivitySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Row(
+        /// Header
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text("Recent Activity",
-                style: TextStyle(
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold)),
-            Text("View All",
-                style: TextStyle(color: AppColors.primaryBlue)),
+          children: const [
+            Text(
+              "Recent Activity",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Text(
+              "View All",
+              style: TextStyle(
+                color: Color(0xFF3B82F6),
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 12),
-        const ActivityTile(
+
+        const SizedBox(height: 14),
+
+        /// Activity Tiles
+        ActivityTile(
           title: "Video uploaded successfully",
           subtitle: "Channel: Tech Reviews • 5 mins ago",
-          icon: Icons.cloud_upload_outlined,
+          iconAsset: "assets/images/upload.png",
+          iconBgColor: AppColors.dcardcolors,
         ),
+
         const SizedBox(height: 10),
-        const ActivityTile(
+
+        ActivityTile(
           title: "Sync completed",
           subtitle: "12 new videos detected • 18 mins ago",
-          icon: Icons.sync,
+          iconAsset: "assets/images/sync.png",
+          iconBgColor: AppColors.dcardcolors,
         ),
+
         const SizedBox(height: 10),
-        const ActivityTile(
+
+        ActivityTile(
           title: "New channel added",
           subtitle: "Gaming Highlights • 1 hour ago",
-          icon: Icons.add_circle_outline,
+          iconAsset: "assets/images/star.png",
+          iconBgColor:AppColors.dcardcolors,
         ),
       ],
     );
